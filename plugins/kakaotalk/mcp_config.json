@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kakaotalk": {
+      "command": "${PLUGIN_ROOT}/.venv/Scripts/python.exe",
+      "args": ["-m", "kakaotalk_mcp.adapters.inbound.mcp_server"]
+    }
+  }
+}

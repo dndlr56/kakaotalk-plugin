@@ -1,0 +1,12 @@
+{
+  "name": "kakaotalk",
+  "displayName": "KakaoTalk Assistant",
+  "version": "1.0.0",
+  "repository": "https://github.com/dndlr56/kakaotalk-plugin",
+  "description": "Zero-intrusion Windows PC KakaoTalk plugin: unread chat triage, past history scroll loading, in-room keyword search, photo attachment OCR/PNG, draft-first replies, and 2-step token-confirmed sending.",
+  "suggestedPrompts": [
+    "안 읽은 카카오톡 채팅방만 추려서 요약해줘",
+    "특정 카톡방 최근 대화랑 이전 기록까지 읽고 답장 초안 적어줘",
+    "카톡방에서 특정 키워드가 나온 과거 대화 검색해줘"
+  ]
+}

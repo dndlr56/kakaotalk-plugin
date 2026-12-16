@@ -1,0 +1,1 @@
+"""Outbound Windows adapters package."""

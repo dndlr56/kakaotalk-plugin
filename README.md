@@ -1,51 +1,64 @@
 # KakaoTalk Assistant & Antigravity 커스텀 스킬 모음
 
-Windows PC 공식 카카오톡을 Antigravity에서 제어할 수 있는 **카카오톡 플러그인(베타)**과, 일상·문서·학습 작업에 바로 쓸 수 있는 **커스텀 스킬 8종**을 한 번에 설치할 수 있는 저장소입니다.
+공식 **Windows PC 카카오톡**을 Antigravity에서 읽고 답장 초안까지 작성할 수 있는 **카카오톡 플러그인(베타)**과, 문서·PDF·웹 UI·개인 지식 정리에 바로 쓸 수 있는 **커스텀 스킬 8종**을 한 번에 설치할 수 있는 저장소입니다.
 
-> ⚠️ **현재 베타 버전 안내**: 아직 매끄럽게 완성된 단계는 아니며 **Windows 10/11 + 공식 Windows PC 카카오톡** 환경에서만 동작합니다. (macOS 미지원)
+> ⚠️ **베타 및 지원 환경 안내**
+> - 카카오톡 플러그인은 아직 베타 버전이며, **Windows 10/11 + 공식 Windows PC 카카오톡** 환경에서만 동작합니다. (macOS 미지원)
+> - 함께 포함된 커스텀 스킬 8종은 대부분 OS 무관하게 동작합니다. (`pdf-make`의 PDF 변환 스크립트는 Windows PowerShell + Edge/Chrome 기준)
 
 ---
 
-## 🚀 초간단 설치 방법 (Git / 코딩 몰라도 OK!)
+## 🚀 쉬운 설치 방법 (Git / 코딩 몰라도 OK!)
 
-Git이나 터미널 사용법을 몰라도 괜찮습니다. **ZIP 파일만 한 번 다운받고, 아래 문장을 내 Antigravity 채팅창에 복붙**하면 Antigravity가 알아서 설치해 줍니다.
+Git이나 터미널 명령어를 전혀 몰라도 괜찮습니다. **Antigravity 채팅창에 문장 하나만 붙여넣으면** 알아서 설치해 줍니다.
 
-### Step 1. (최초 1회) 비공개 저장소 초대 수락하기
-이 저장소는 비공개(Private)입니다. 공유받은 분이 GitHub 계정으로 초대를 보냈다면, 이메일 또는 GitHub 알림에서 **Accept invitation** 버튼을 먼저 눌러 주세요.
+### 방법 1. ZIP 파일 받아서 설치하기 *(비공개/공개 모두 가능 — 추천)*
 
-### Step 2. GitHub에서 ZIP 파일 다운로드 (클릭 2번)
-1. 지금 보고 있는 이 페이지 오른쪽 위의 초록색 **`<> Code`** 버튼을 클릭합니다.
-2. 맨 아래 **`Download ZIP`**을 클릭합니다.
-3. 브라우저 기본 `다운로드(Downloads)` 폴더에 `kakaotalk-plugin-main.zip` 파일이 저장됩니다. *(직접 압축을 풀지 않아도 됩니다!)*
+1. **저장소 다운로드**
+   - *(비공개 저장소로 초대받으신 경우)* 먼저 이메일 또는 GitHub 알림에서 **Accept invitation**을 눌러 초대를 수락해 주세요.
+   - 이 페이지 오른쪽 위 초록색 **`<> Code`** 버튼 클릭 → 맨 아래 **`Download ZIP`** 클릭
+   - 브라우저 `다운로드(Downloads)` 폴더에 `kakaotalk-plugin-main.zip` 파일이 저장됩니다. *(직접 압축을 풀지 않아도 됩니다!)*
+2. **Antigravity 채팅창에 아래 문장 복사해서 보내기**
+   *(설치 도중 명령 실행 승인을 물어보면 **Allow / 승인**을 눌러 주세요.)*
+   ```text
+   내 다운로드 폴더에 있는 kakaotalk-plugin-main.zip 파일 압축을 풀고,
+   그 안에 있는 install.ps1 스크립트를 실행해서 카카오톡 플러그인과 스킬들을 내 Antigravity(~/.gemini/config)에 설치해줘.
+   (Python/패키지 설치와 설정 폴더 복사 때문에 필요하면 샌드박스 밖에서 실행하고, 끝나면 설치 결과를 확인해줘.)
+   ```
+3. **설치 마무리**
+   - **Antigravity를 한 번 완전히 껐다가 다시 켜 주세요.**
+   - **Customizations > Plugins**에서 **`KakaoTalk Assistant`**가 켜져 있는지 확인합니다.
+   - Windows PC 카카오톡에 로그인한 상태에서 Antigravity에 *"안 읽은 카톡방만 추려서 요약해줘"*라고 말해보세요!
 
-### Step 3. Antigravity 채팅창에 아래 문장 복사해서 붙여넣기
-Antigravity를 열고 아래 박스 내용을 그대로 복사해서 보내 주세요. (설치 도중 명령 실행 승인을 물어보면 **Allow / 승인**을 눌러 주시면 됩니다.)
+### 방법 2. 다운로드 클릭 없이 한 번에 설치하기 *(Public 공개 시 사용 가능)*
+
+저장소가 **Public(공개)** 상태일 때는 ZIP을 직접 받지 않고 Antigravity에게 바로 내려받아서 설치하라고 시킬 수 있습니다.
 
 ```text
-내 다운로드 폴더에 있는 kakaotalk-plugin-main.zip 파일 압축을 풀고,
-그 안에 있는 install.ps1 스크립트를 실행해서 카카오톡 플러그인과 스킬들을 내 Antigravity(~/.gemini/config)에 설치해줘.
-(Python/패키지 설치와 설정 폴더 복사 때문에 필요하면 샌드박스 밖에서 실행하고, 끝나면 설치 결과를 확인해줘.)
+https://github.com/dndlr56/kakaotalk-plugin/archive/refs/heads/main.zip 파일을 다운로드해서 압축을 풀고,
+그 안의 install.ps1 스크립트를 실행해서 카카오톡 플러그인과 스킬들을 내 Antigravity(~/.gemini/config)에 설치해줘.
+(다운로드, Python/패키지 설치, 설정 폴더 복사 때문에 필요하면 샌드박스 밖에서 실행하고, 끝나면 설치 결과를 확인해줘.)
 ```
 
 <details>
-<summary>💡 필요한 것만 골라서 설치하고 싶다면? (선택)</summary>
+<summary>💡 원하는 것만 골라서 설치하거나, 개발자 방식으로(git clone) 설치하기</summary>
 
-- **카카오톡 플러그인만 설치하기:**
+- **카카오톡 플러그인만 설치하기 (Antigravity 프롬프트):**
   ```text
-  내 다운로드 폴더에 있는 kakaotalk-plugin-main.zip 압축을 풀고, install.ps1 -PluginOnly 를 실행해서 카카오톡 플러그인만 설치해줘.
+  다운로드한 kakaotalk-plugin-main.zip 압축을 풀고, install.ps1 -PluginOnly 를 실행해서 카카오톡 플러그인만 설치해줘.
   ```
-- **커스텀 스킬 8종만 설치하기:**
+- **커스텀 스킬 8종만 설치하기 (Antigravity 프롬프트):**
   ```text
-  내 다운로드 폴더에 있는 kakaotalk-plugin-main.zip 압축을 풀고, install.ps1 -SkillsOnly 를 실행해서 스킬만 설치해줘.
+  다운로드한 kakaotalk-plugin-main.zip 압축을 풀고, install.ps1 -SkillsOnly 를 실행해서 스킬만 설치해줘.
+  ```
+- **터미널(`git clone`)로 직접 설치하기:**
+  ```powershell
+  git clone https://github.com/dndlr56/kakaotalk-plugin.git
+  cd kakaotalk-plugin
+  powershell -ExecutionPolicy Bypass -File .\install.ps1
   ```
 
 </details>
-
-### Step 4. 설치 후 마무리
-1. **Antigravity를 한 번 완전히 껐다가 다시 켜 주세요.** (플러그인과 MCP 서버 목록이 깔끔하게 인식됩니다.)
-2. Antigravity의 **Customizations > Plugins**에서 **`KakaoTalk Assistant`**가 켜져 있는지 확인합니다.
-3. Windows PC 카카오톡을 켜고 로그인한 상태에서 Antigravity에 아래처럼 말해보세요!
-   > *"안 읽은 카톡방만 추려서 요약해줘"*
 
 ---
 
@@ -97,9 +110,19 @@ Antigravity를 열고 아래 박스 내용을 그대로 복사해서 보내 주�
 | **`frontend-design`** | 뻔한 AI 템플릿 느낌이 나지 않는 세련된 웹페이지/대시보드/HTML UI 제작 | *"이 주제로 깔끔한 HTML 대시보드 만들어줘"* | 웹 UI / 프론트엔드 작업용 |
 | **`context-save`** | 현재 대화의 결정사항과 진행 상황을 체크포인트로 저장하고 새 채팅에서 이어받기 | *"여기까지 맥락 저장해줘" / "저번에 하던 거 불러와줘"* | `%USERPROFILE%\.gemini\antigravity\scratch\checkpoints\` 사용 |
 | **`skill-writer`** | 나만의 반복 작업을 새 Antigravity 스킬(`SKILL.md`)로 만들거나 개선 | *"방금 한 작업 흐름을 스킬로 저장해줘"* | 커스텀 스킬 제작/튜닝 |
-| **`library-ingest`** | PDF·웹글·유튜브·메모 등을 정리된 마크다운 노트로 변환해 개인 지식 도서관에 저장 | *"이 글/PDF 정리해서 내 도서관에 저장해줘"* | 기본 저장 경로: `바탕화면\Alexandria` (`ALEXANDRIA_VAULT` 환경변수로 변경 가능) |
+| **`library-ingest`** | PDF·웹글·유튜브·메모 등을 정리된 마크다운 노트로 변환해 개인 지식 도서관에 저장 | *"이 글/PDF 정리해서 내 도서관에 저장해줘"* | 기본 저장 경로: `바탕화면\Alexandria` (`ALEXANDRIA_VAULT` 환경변수로 변경 가능, 일부 문서는 선택적 MCP 도구 활용) |
 | **`library-query`** | `바탕화면\Alexandria`에 모아둔 노트들을 검색·교차참조하고 위키 페이지로 종합 | *"내 도서관에서 ~ 관련 자료 찾아서 정리해줘"* | `library-ingest`와 짝꿍 스킬 |
 | **`mcp-builder`** | 외부 API나 로컬 앱을 제어하는 나만의 MCP 서버를 직접 개발·연동 | *"~ 서비스 연동하는 MCP 서버 만들어줘"* | 개발자/MCP 제작용 |
+
+---
+
+## 🔄 업데이트 및 삭제(제거) 방법
+
+- **업데이트**: 최신 버전을 다시 받아 `install.ps1`을 재실행하면 기존 Python 가상환경(`.venv`)은 유지한 채 플러그인 코드와 스킬만 깔끔하게 덮어씌워집니다.
+- **삭제(제거)**:
+  - 카카오톡 플러그인 제거: `%USERPROFILE%\.gemini\config\plugins\kakaotalk` 폴더 삭제
+  - 커스텀 스킬 제거: `%USERPROFILE%\.gemini\config\skills\` 안에서 원하지 않는 스킬 폴더 삭제
+  - 삭제 후 Antigravity를 재시작하면 반영됩니다.
 
 ---
 
@@ -108,8 +131,15 @@ Antigravity를 열고 아래 박스 내용을 그대로 복사해서 보내 주�
 ```text
 kakaotalk-plugin/
 ├── install.ps1                 # Windows PowerShell 자동 설치 스크립트
+├── LICENSE                     # MIT 라이선스
 ├── README.md                   # 설치 및 사용 안내서
 ├── plugins/
 │   └── kakaotalk/              # 카카오톡 MCP 서버 + 스킬 플러그인 번들
 └── skills/                     # 커스텀 스킬 8종
 ```
+
+## ⚖️ 안내 및 라이선스
+
+- 이 프로젝트는 개인이 제작한 비공식 오픈소스 프로젝트이며 Kakao Corp.과 무관합니다.
+- 모든 Win32/OCR 자동화는 사용자 본인 PC에서 로컬로 실행되며, 서비스 이용 약관 및 개인정보 보호에 대한 책임은 사용자에게 있습니다.
+- [MIT License](./LICENSE)에 따라 자유롭게 사용·수정·공유할 수 있습니다.
